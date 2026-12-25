@@ -71,7 +71,7 @@
   <li><strong>Google AdMob</strong> hiển thị quảng cáo ở gói miễn phí (xem mục 5a).</li>
   <li><strong>Google Firebase</strong> (Analytics, Crashlytics, Remote Config) thống kê cách dùng ứng dụng, ghi nhận lỗi và điều chỉnh một số cài đặt từ xa (xem mục 5b).</li>
   <li><strong>Meta</strong> (Meta Platforms, Inc.) đo hiệu quả quảng cáo của chính iLoveMoney trên Facebook và Instagram (xem mục 5d).</li>
-  <li><strong>RevenueCat</strong> (RevenueCat, Inc., Hoa Kỳ) quản lý gói Premium: nhận mã định danh ngẫu nhiên của tài khoản bạn, thông tin giao dịch mua từ App Store / Google Play và thông tin chung về thiết bị, ứng dụng. RevenueCat không nhận email, dữ liệu chi tiêu hay ảnh của bạn. Xem <a href="https://www.revenuecat.com/privacy">chính sách quyền riêng tư của RevenueCat</a>.</li>
+  <li><strong>RevenueCat</strong> (RevenueCat, Inc., Hoa Kỳ) quản lý gói Premium: nhận mã định danh ngẫu nhiên của tài khoản bạn, thông tin giao dịch mua từ App Store / Google Play và thông tin chung về thiết bị, ứng dụng. Nếu bạn mở màn Premium khi chưa đăng nhập, ứng dụng hỏi giá gói qua RevenueCat bằng một mã ngẫu nhiên, không gắn với danh tính của bạn. RevenueCat không nhận email, dữ liệu chi tiêu hay ảnh của bạn. Xem <a href="https://www.revenuecat.com/privacy">chính sách quyền riêng tư của RevenueCat</a>.</li>
   <li><strong>Apple App Store</strong> và <strong>Google Play</strong> xử lý thanh toán gói Premium. Ứng dụng không nhận và không lưu thông tin thẻ hay phương thức thanh toán của bạn.</li>
   <li><strong>Giá vàng tự cập nhật</strong> (Premium) được máy chủ của ứng dụng lấy từ nguồn công khai; yêu cầu này không kèm dữ liệu cá nhân nào của bạn.</li>
 </ul>
@@ -148,10 +148,16 @@
 
 <h2>7. Thời gian lưu trữ</h2>
 <p>Dữ liệu trên máy chủ được lưu cho đến khi bạn xoá bản sao lưu, xoá dữ liệu hoặc xoá tài khoản. Dữ liệu trên máy được lưu cho đến khi bạn xoá nó trong ứng dụng, đăng xuất hoặc gỡ ứng dụng.</p>
+<p>Với <strong>Tự ghi từ ngân hàng</strong>, thông báo và bản nháp chỉ nằm trên máy của bạn và được dọn khi bạn mở ứng dụng:</p>
+<ul>
+  <li>Thông báo mới (đã che số tài khoản) chờ trên máy tới khi ứng dụng đọc xong, thường là lần mở kế tiếp. Đọc xong, ứng dụng chỉ giữ số tiền, thời gian, ghi chú và 4 số cuối tài khoản.</li>
+  <li>Thông báo chưa đọc được: giữ tối đa 7 ngày để bạn xem lại.</li>
+  <li>Nháp đã xác nhận hoặc bỏ qua: xoá sau 30 ngày. Nháp đang chờ được giữ tới khi bạn xử lý.</li>
+</ul>
 
 <h2 id="xoa-du-lieu">8. Xoá tài khoản và dữ liệu</h2>
-<p><strong>Trong ứng dụng:</strong> vào <strong>Thêm → Tài khoản → Xoá tài khoản</strong> (cần bật khoá ứng dụng, rồi xác nhận bằng Face ID / vân tay / mã máy). Tài khoản và toàn bộ dữ liệu do bạn tạo trên máy chủ bị xoá ngay, bạn rời mọi ví chung, ứng dụng xoá cả dữ liệu trên máy, thu hồi quyền đăng nhập bằng Apple và ngắt kết nối với tài khoản Google (nếu có).</p>
-<p><strong>Chỉ xoá dữ liệu, giữ tài khoản:</strong> vào <strong>Thêm → Tài khoản → Xoá dữ liệu</strong> để xoá dữ liệu sổ cá nhân trên máy chủ và mọi máy, giữ lại tài khoản, gói Premium và tên hiển thị.</p>
+<p><strong>Trong ứng dụng:</strong> vào <strong>Thêm → Tài khoản → Xoá tài khoản</strong> (cần bật khoá ứng dụng, rồi xác nhận bằng Face ID / vân tay / mã máy). Tài khoản và toàn bộ sổ cá nhân của bạn trên máy chủ bị xoá ngay, bạn rời mọi ví chung (khoản đã ghi trong sổ chung: xem <strong>Dữ liệu còn lại</strong> bên dưới), ứng dụng xoá cả dữ liệu trên máy, thu hồi quyền đăng nhập bằng Apple và ngắt kết nối với tài khoản Google (nếu có).</p>
+<p><strong>Chỉ xoá dữ liệu, giữ tài khoản:</strong> vào <strong>Thêm → Tài khoản → Xoá dữ liệu</strong> để xoá dữ liệu sổ cá nhân trên máy chủ và mọi máy, giữ lại tài khoản, gói Premium và tên hiển thị. Tại đây bạn cũng có thể chọn xoá các khoản mình đã ghi trong sổ chung.</p>
 <p><strong>Ngừng sao lưu, giữ sổ trên máy:</strong> vào <strong>Thêm → Cài đặt → Quyền riêng tư → Sao lưu và đồng bộ</strong>. Ứng dụng đăng xuất nhưng giữ sổ cá nhân trên máy đó; bạn chọn giữ hoặc xoá luôn bản đã sao lưu trên máy chủ. Xoá bản sao lưu thì sổ cá nhân trên các máy khác của bạn cũng bị xoá.</p>
 <p><strong>Không cần mở ứng dụng:</strong></p>
 <ol>
@@ -159,8 +165,8 @@
   <li>Mình phản hồi trong 2 ngày làm việc và xoá trong 15 ngày (tối đa 20 ngày nếu cần bên xử lý khác cùng thực hiện), rồi gửi xác nhận cho bạn.</li>
 </ol>
 <div class="card">
-<p><strong>Dữ liệu được xoá:</strong> thông tin tài khoản, toàn bộ dữ liệu chi tiêu và các sổ (nợ, hiếu hỷ, mục tiêu, vàng, chia tiền, tài khoản ngân hàng nhận tiền…), ảnh hoá đơn, trạng thái gói Premium và mã thông báo Apple trên máy chủ.</p>
-<p><strong>Dữ liệu còn lại:</strong> bản sao lưu tự động của nhà cung cấp máy chủ (nếu có) được tự động xoá theo thời hạn lưu giữ của họ. Lịch sử mua gói do Apple / Google và RevenueCat giữ theo chính sách của họ; bạn có thể gửi email ở mục 12 để yêu cầu xoá bản ghi trên RevenueCat. Dữ liệu trên một thiết bị khác vẫn còn cho đến khi bạn mở ứng dụng trên thiết bị đó hoặc gỡ ứng dụng.</p>
+<p><strong>Dữ liệu được xoá:</strong> thông tin tài khoản, toàn bộ dữ liệu chi tiêu và các sổ cá nhân (nợ, hiếu hỷ, mục tiêu, vàng, chia tiền, tài khoản ngân hàng nhận tiền…), ảnh hoá đơn, trạng thái gói Premium và mã thông báo Apple trên máy chủ.</p>
+<p><strong>Dữ liệu còn lại:</strong> khoản bạn đã ghi trong sổ chung, kể cả ảnh đính kèm, được giữ cho các thành viên khác, không còn kèm tên hiển thị hay email của bạn. Nếu muốn xoá cả các khoản này, hãy dùng <strong>Xoá dữ liệu</strong> và chọn <strong>Xoá bản ghi tôi tạo trong sổ chung</strong> trước khi xoá tài khoản; riêng ảnh đính kèm trong sổ chung, xin gửi email ở mục 12 để mình xoá giúp. Nhóm không còn ai khác thì bị xoá cùng tài khoản. Bản sao lưu tự động của nhà cung cấp máy chủ (nếu có) được tự động xoá theo thời hạn lưu giữ của họ. Lịch sử mua gói do Apple / Google và RevenueCat giữ theo chính sách của họ; bạn có thể gửi email ở mục 12 để yêu cầu xoá bản ghi trên RevenueCat. Dữ liệu trên một thiết bị khác vẫn còn cho đến khi bạn mở ứng dụng trên thiết bị đó hoặc gỡ ứng dụng.</p>
 </div>
 
 <h2>9. Quyền của bạn</h2>
@@ -221,7 +227,7 @@
   <li><strong>Google AdMob</strong> serves ads in the free plan (see section 5a).</li>
   <li><strong>Google Firebase</strong> (Analytics, Crashlytics, Remote Config) measures app usage, records crashes and adjusts some settings remotely (see section 5b).</li>
   <li><strong>Meta</strong> (Meta Platforms, Inc.) measures how iLoveMoney&#x27;s own ads on Facebook and Instagram perform (see section 5d).</li>
-  <li><strong>RevenueCat</strong> (RevenueCat, Inc., USA) manages Premium subscriptions: it receives a random identifier for your account, purchase information from the App Store / Google Play and general device and app information. It does not receive your email, expense data or photos. See the <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>.</li>
+  <li><strong>RevenueCat</strong> (RevenueCat, Inc., USA) manages Premium subscriptions: it receives a random identifier for your account, purchase information from the App Store / Google Play and general device and app information. If you open the Premium screen without signing in, the app asks RevenueCat for plan prices using a random identifier that is not tied to your identity. RevenueCat does not receive your email, expense data or photos. See the <a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>.</li>
   <li><strong>Apple App Store</strong> and <strong>Google Play</strong> process Premium payments. The app never receives or stores your card or payment details.</li>
   <li><strong>Automatic gold prices</strong> (Premium) are fetched by the app&#x27;s server from a public source; the request contains none of your personal data.</li>
 </ul>
@@ -298,10 +304,16 @@
 
 <h2>7. Retention</h2>
 <p>Data on the server is kept until you delete your backup, your data or your account. Data on the device is kept until you delete it in the app, sign out or uninstall the app.</p>
+<p>With <strong>Bank auto-log</strong>, notifications and drafts stay on your device and are cleaned up when you open the app:</p>
+<ul>
+  <li>New notifications (account numbers masked) wait on the device until the app has read them, usually the next time you open it. After that the app keeps only the amount, time, note and last 4 digits of the account.</li>
+  <li>Notifications it could not read: kept for up to 7 days so you can review them.</li>
+  <li>Drafts you confirmed or skipped: deleted after 30 days. Pending drafts are kept until you handle them.</li>
+</ul>
 
 <h2 id="delete-data">8. Deleting your account and data</h2>
-<p><strong>In the app:</strong> go to <strong>More → Account → Delete account</strong> (app lock must be on; confirm with Face ID / fingerprint / device passcode). Your account and all data you created on the server are deleted immediately, you leave every shared book, and the app also clears the device, revokes Sign in with Apple and disconnects your Google account (if used).</p>
-<p><strong>Delete data but keep the account:</strong> go to <strong>More → Account → Delete data</strong> to remove your personal book data from the server and all devices while keeping your account, Premium plan and display name.</p>
+<p><strong>In the app:</strong> go to <strong>More → Account → Delete account</strong> (app lock must be on; confirm with Face ID / fingerprint / device passcode). Your account and your whole personal book on the server are deleted immediately, you leave every shared book (for what you recorded there, see <strong>Remaining</strong> below), and the app also clears the device, revokes Sign in with Apple and disconnects your Google account (if used).</p>
+<p><strong>Delete data but keep the account:</strong> go to <strong>More → Account → Delete data</strong> to remove your personal book data from the server and all devices while keeping your account, Premium plan and display name. You can also choose to delete what you recorded in shared books there.</p>
 <p><strong>Stop backup but keep your book on the device:</strong> go to <strong>More → Settings → Privacy → Backup and sync</strong>. The app signs out but keeps your personal book on that device; you choose whether to keep or delete the copy on the server. Deleting the copy also removes your personal book from your other devices.</p>
 <p><strong>Without the app:</strong></p>
 <ol>
@@ -309,8 +321,8 @@
   <li>I reply within 2 working days and delete the account within 15 days (up to 20 days if another processor has to take part), then send you a confirmation.</li>
 </ol>
 <div class="card">
-<p><strong>Deleted:</strong> your account details, all expense data and books (debts, gifts, goals, gold, bill splits, receiving bank accounts…), receipt photos, Premium plan status and Apple token on the server.</p>
-<p><strong>Remaining:</strong> automatic backups by the hosting provider (if any) are deleted automatically under its retention period. Purchase history is kept by Apple / Google and RevenueCat under their policies; you can email the address in section 12 to ask for your RevenueCat record to be deleted. Data on another device stays there until you open the app on that device or uninstall it.</p>
+<p><strong>Deleted:</strong> your account details, all personal expense data and books (debts, gifts, goals, gold, bill splits, receiving bank accounts…), receipt photos, Premium plan status and Apple token on the server.</p>
+<p><strong>Remaining:</strong> what you recorded in shared books, including attached photos, is kept for the other members, no longer shown with your display name or email. To remove it too, use <strong>Delete data</strong> and choose <strong>Delete records I created in shared books</strong> before deleting your account; for photos attached in shared books, email the address in section 12 and I will delete them for you. A group with no other members is deleted with your account. Automatic backups by the hosting provider (if any) are deleted automatically under its retention period. Purchase history is kept by Apple / Google and RevenueCat under their policies; you can email the address in section 12 to ask for your RevenueCat record to be deleted. Data on another device stays there until you open the app on that device or uninstall it.</p>
 </div>
 
 <h2>9. Your rights</h2>
