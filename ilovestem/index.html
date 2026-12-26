@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iLoveSTEM – Học mà chơi</title>
+<meta name="description" content="App học khoa học, công nghệ, kỹ thuật và toán bằng tiếng Việt: 197 bài mô phỏng, 60 màn lập trình robot, 50 thí nghiệm tại nhà. Không cần tài khoản, dữ liệu ở lại trên máy bạn.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iLoveSTEM – Học mà chơi">
+<meta property="og:description" content="Đoán thử, tự tay làm, rồi hiểu vì sao. Mô phỏng, robot và thí nghiệm tại nhà bằng tiếng Việt.">
+<meta property="og:image" content="https://nhatlx.github.io/ilovestem/img/og.jpg">
+<meta property="og:url" content="https://nhatlx.github.io/ilovestem/">
+<meta name="theme-color" content="#312E81">
+<link rel="icon" href="img/icon.png">
+<style>
+  @font-face { font-family: "Baloo 2"; src: url(img/baloo2.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+  h1, h2, h3, .brand, .btn { font-family: "Baloo 2", "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, sans-serif; }
+  :root { --g9:#1E1B4B; --g8:#312E81; --g6:#4338CA; --g4:#4338CA; --gold:#FCD34D; --gold-soft:#E0E7FF; --cream:#F6F4EE; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font: 17px/1.6 "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: #fff; background: var(--g8); }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  .hero { background:
+      radial-gradient(600px 500px at 90% 0%, rgba(255,209,102,.18), transparent 60%),
+      radial-gradient(700px 600px at 0% 100%, rgba(30,27,75,.55), transparent 60%),
+      linear-gradient(165deg, var(--g6) 0%, var(--g8) 50%, var(--g9) 100%);
+    padding: 28px 0 72px; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; }
+  .brand img { width: 44px; height: 44px; border-radius: 11px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; margin-top: 48px; }
+  h1 { font-size: clamp(33px, 5vw, 54px); line-height: 1.08; letter-spacing: -.02em; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lead { margin-top: 18px; font-size: 20px; color: var(--gold-soft); max-width: 30em; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; flex-direction: column; justify-content: center; min-width: 190px; padding: 12px 22px;
+         border-radius: 14px; text-decoration: none; background: var(--gold); color: var(--g9); font-weight: 800; font-size: 18px; line-height: 1.25; }
+  .btn small { font-weight: 600; font-size: 12.5px; opacity: .8; }
+  .btn.alt { background: #fff; color: var(--g8); }
+  .btn.alt:hover { background: var(--gold-soft); filter: none; }
+  .btn.soon { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); pointer-events: none; }
+  .btn:hover { filter: brightness(1.06); }
+  .note { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,.7); }
+  .shot { justify-self: center; width: min(300px, 70vw); border-radius: 40px; border: 9px solid #05070a; background: #05070a;
+          overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.5); transform: rotate(3deg); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 64px 0; }
+  .light { background: var(--cream); color: var(--g8); }
+  h2 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 8px; }
+  .sub { color: #6B6680; margin-bottom: 32px; }
+  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .feat { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 2px 12px rgba(17,20,24,.08); }
+  .feat .ic { font-size: 30px; }
+  .feat h3 { font-size: 18px; margin: 8px 0 4px; }
+  .feat p { font-size: 15.5px; color: #5A5470; }
+  .feat.top { background: var(--g6); color: #fff; }
+  .feat.top p { color: var(--gold-soft); }
+
+  .carousel { --vis: 3; --gap: 18px; position: relative; overflow: hidden; touch-action: pan-y; }
+  .track { display: flex; gap: var(--gap); transition: transform .7s cubic-bezier(.22,.8,.28,1); will-change: transform; }
+  .track img { flex: 0 0 calc((100% - (var(--vis) - 1) * var(--gap)) / var(--vis)); width: 0; min-width: 0; height: auto; border-radius: 26px;
+               box-shadow: 0 10px 30px rgba(0,0,0,.35); user-select: none; -webkit-user-drag: none; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+  .track img { height: auto; }
+  .dots button { width: 10px; height: 10px; border: 0; border-radius: 99px; background: rgba(255,255,255,.3); cursor: pointer; padding: 0; transition: all .3s; }
+  .dots button.on { width: 28px; background: var(--gold); }
+  @media (max-width: 900px) { .carousel { --vis: 2; } }
+  @media (max-width: 560px) { .carousel { --vis: 1.25; } }
+  .dark { background: var(--g9); }
+
+  .safe { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; list-style: none; }
+  .safe li::before { content: "✓ "; color: var(--g6); font-weight: 800; }
+
+  .cta { text-align: center; background: linear-gradient(165deg, var(--g6), var(--g8)); }
+  .cta .stores { justify-content: center; }
+  footer { background: var(--g9); padding: 28px 0; font-size: 14px; color: rgba(255,255,255,.65); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer a { text-decoration: none; margin-right: 16px; }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .shot { transform: none; }
+    .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="img/icon.png" alt="">iLoveSTEM</div>
+    <div class="hero-grid">
+      <div>
+        <h1>Đoán thử, tự tay làm,<br><em>rồi hiểu vì sao.</em></h1>
+        <p class="lead">App học khoa học, công nghệ, kỹ thuật và toán bằng tiếng Việt, từ mầm non tới lớp 12, cùng robot STEM.</p>
+        <div class="stores js-stores"></div>
+        <p class="note">Không quảng cáo. Không cần tài khoản, dữ liệu ở lại trên máy bạn. Dành cho iPhone, iPad và Android.</p>
+      </div>
+      <div class="shot"><img src="img/01_home.jpg" width="440" height="952" alt="Bản đồ sáu đảo khoa học của iLoveSTEM"></div>
+    </div>
+  </div>
+</header>
+
+<section class="light">
+  <div class="wrap">
+    <h2>Cả thế giới khoa học, trong một app</h2>
+    <p class="sub">Nội dung tiếng Việt, tham khảo chương trình Giáo dục phổ thông 2018.</p>
+    <div class="feats">
+      <div class="feat top"><div class="ic">🔬</div><h3>197 bài mô phỏng</h3><p>Năng lượng và lực, chất, sự sống, Trái Đất, kỹ thuật, toán. Bài nào cũng đoán trước rồi tự tay thử.</p></div>
+      <div class="feat top"><div class="ic">🤖</div><h3>60 màn lập trình robot</h3><p>Xếp khối lệnh đi, rẽ, lặp, điều kiện. Chạy từng bước để tìm chỗ sai.</p></div>
+      <div class="feat top"><div class="ic">🧪</div><h3>50 thí nghiệm tại nhà</h3><p>Đồ dễ tìm, có hình từng bước, ghi rõ khi nào cần người lớn làm cùng.</p></div>
+      <div class="feat top"><div class="ic">🌱</div><h3>Bốn cấp từ 4 đến 18 tuổi</h3><p>Mầm, Khám phá, Nhà khoa học, Chuyên sâu. Từ chưa biết chữ tới công thức.</p></div>
+      <div class="feat"><div class="ic">🗺️</div><h3>Chuyến phiêu lưu</h3><p>Các bài nối thành một câu chuyện: đón bão, lặn biển sâu, mừng sinh nhật.</p></div>
+      <div class="feat"><div class="ic">🧩</div><h3>Góc chơi tự do</h3><p>Trồng vườn, lắp máy, mắc mạch điện mà không lo chấm điểm.</p></div>
+      <div class="feat"><div class="ic">📐</div><h3>Công cụ đo</h3><p>Thước đo nghiêng, máy đo độ ồn, con lắc, la bàn, bấm giờ bằng tiếng vỗ tay.</p></div>
+      <div class="feat"><div class="ic">🔊</div><h3>Giọng đọc của robot STEM</h3><p>STEM đọc câu hỏi và lời giải thích, nên chưa biết chữ vẫn học được.</p></div>
+      <div class="feat"><div class="ic">🃏</div><h3>Thẻ khái niệm và ôn tập</h3><p>Học xong bài thì có thẻ, app cho biết thẻ nào tới lúc ôn. Có sổ tay thuật ngữ.</p></div>
+      <div class="feat"><div class="ic">👨‍👩‍👧</div><h3>Khu phụ huynh</h3><p>Nhiều hồ sơ trên một máy, đặt thời gian mỗi lần chơi, có cổng riêng.</p></div>
+      <div class="feat"><div class="ic">📊</div><h3>Báo cáo tuần</h3><p>Bố mẹ xem con đã học gì, khái niệm nào mới và mục nào cần ôn thêm.</p></div>
+      <div class="feat"><div class="ic">💾</div><h3>Sao lưu ra file</h3><p>Gom hồ sơ, tiến độ và ảnh thí nghiệm vào một file khi đổi máy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>Xem app</h2>
+    <p class="sub" style="color:var(--gold-soft)">Một vài màn hình trong iLoveSTEM.</p>
+    <div class="carousel" id="car" aria-roledescription="carousel">
+      <div class="track" id="track">
+      <img src="img/store_01.jpg" width="560" height="1217" alt="Sáu đảo khoa học ở cấp Mầm" loading="lazy" draggable="false">
+      <img src="img/store_02.jpg" width="560" height="1217" alt="Bài Bóng của bạn thỏ" loading="lazy" draggable="false">
+      <img src="img/store_03.jpg" width="560" height="1217" alt="Bài Tên lửa bay lên nhờ gì" loading="lazy" draggable="false">
+      <img src="img/store_04.jpg" width="560" height="1217" alt="Màn lập trình robot bằng khối lệnh" loading="lazy" draggable="false">
+      <img src="img/store_05.jpg" width="560" height="1217" alt="Danh sách thí nghiệm tại nhà" loading="lazy" draggable="false">
+      <img src="img/store_06.jpg" width="560" height="1217" alt="Bài Giao thoa sóng ở cấp Chuyên sâu" loading="lazy" draggable="false">
+      <img src="img/store_07.jpg" width="560" height="1217" alt="Góc chơi Khu vườn của mình" loading="lazy" draggable="false">
+      <img src="img/store_08.jpg" width="560" height="1217" alt="Chuyến phiêu lưu Đội cứu hộ mùa bão" loading="lazy" draggable="false">
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <h2>Bố mẹ yên tâm</h2>
+    <p class="sub">iLoveSTEM chạy ngay trên máy. Nhà phát triển không nhận và không xem được dữ liệu của con.</p>
+    <ul class="safe">
+      <li>Không cần tài khoản, không có máy chủ</li>
+      <li>Hồ sơ, tiến độ và ảnh không gửi cho ai</li>
+      <li>Mọi bài học chạy được khi không có mạng</li>
+      <li>Không quảng cáo</li>
+      <li>Micro chỉ đo độ to, không ghi âm</li>
+      <li>Không có công cụ phân tích hành vi</li>
+      <li>Không kết nối với người lạ</li>
+      <li>Bố mẹ xoá hồ sơ lúc nào cũng được</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Hôm nay mình đi đảo nào nhỉ?</h2>
+    <p class="lead" style="margin:8px auto 0">iLoveSTEM sắp ra mắt trên App Store và Google Play.</p>
+    <div class="stores js-stores"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a href="privacy.html">Chính sách quyền riêng tư</a><a href="terms.html">Điều khoản sử dụng</a><a href="support.html">Hỗ trợ</a><a href="mailto:rabbitvy.dev@gmail.com">Liên hệ</a></div>
+    <div>© 2026 Lê Xuân Nhất</div>
+  </div>
+</footer>
+
+<script>
+  // Điền link cửa hàng khi app đã lên store. Để trống thì nút hiện "Sắp ra mắt".
+  var LINKS = {
+    ios: "",
+    android: ""
+  };
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+
+  var stores = [
+    { key: "ios", top: "Tải trên", name: "App Store" },
+    { key: "android", top: "Tải trên", name: "Google Play" }
+  ];
+  // Máy nào thì nút của hệ điều hành đó đứng trước và nổi bật.
+  if (isAndroid) stores.reverse();
+  var primary = isAndroid ? "android" : "ios";
+
+  function build(box) {
+    stores.forEach(function (s) {
+      var url = LINKS[s.key];
+      var a = document.createElement(url ? "a" : "span");
+      a.className = "btn" + (url ? (s.key === primary ? "" : " alt") : " soon");
+      if (url) { a.href = url; a.rel = "noopener"; }
+      a.innerHTML = "<small>" + (url ? s.top : "Sắp ra mắt trên") + "</small>" + s.name;
+      box.appendChild(a);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".js-stores"), build);
+
+  // Dải ảnh tự chạy: trượt từng ảnh, hết thì quay về đầu; rê chuột / chạm thì tạm dừng.
+  (function () {
+    var car = document.getElementById("car"), track = document.getElementById("track"), dotsBox = document.getElementById("dots");
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var n = track.children.length, i = 0, timer = null, held = false;
+    function vis() { return parseFloat(getComputedStyle(car).getPropertyValue("--vis")) || 1; }
+    function last() { return Math.max(0, Math.ceil(n - vis())); }
+    function render() {
+      var step = track.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(car).getPropertyValue("--gap"));
+      var maxShift = track.scrollWidth - car.clientWidth;
+      track.style.transform = "translateX(" + (-Math.min(i * step, maxShift)) + "px)";
+      Array.prototype.forEach.call(dotsBox.children, function (d, k) { d.className = k === i ? "on" : ""; });
+    }
+    function go(k) { var m = last(); i = k > m ? 0 : (k < 0 ? m : k); render(); }
+    function buildDots() {
+      dotsBox.innerHTML = "";
+      for (var k = 0; k <= last(); k++) (function (k) {
+        var b = document.createElement("button"); b.setAttribute("aria-label", "Ảnh " + (k + 1));
+        b.onclick = function () { go(k); restart(); }; dotsBox.appendChild(b);
+      })(k);
+    }
+    function restart() { clearInterval(timer); if (calm) return; timer = setInterval(function () { if (!held) go(i + 1); }, 3000); }
+    car.addEventListener("mouseenter", function () { held = true; });
+    car.addEventListener("mouseleave", function () { held = false; });
+    var x0 = null;
+    car.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; held = true; }, { passive: true });
+    car.addEventListener("touchend", function (e) {
+      if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); } }
+      x0 = null; held = false;
+    });
+    window.addEventListener("resize", function () { buildDots(); go(Math.min(i, last())); });
+    window.addEventListener("load", function () { buildDots(); go(0); restart(); });
+  })();
+</script>
+</body>
+</html>
